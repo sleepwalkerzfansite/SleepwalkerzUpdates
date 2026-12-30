@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLEEPWALKERZ — Sound Collective</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root{
+  --red:#c51d32;
+  --black:#080808;
+  --panel:#111;
+  --white:#f4f0ed;
+  --muted:#99918f;
+  --line:#292323;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Space Grotesk',sans-serif}
+a{color:inherit;text-decoration:none}
+
+/* HEADER */
+header{
+  min-height:120px;
+  padding:10px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  overflow:hidden;
+  background:#fff;
+  background-image:url("data:image/jpeg;base64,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");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:auto 112px;
+  border-bottom:1px solid #ddd;
+}
+.brand{font-size:1.4rem;font-weight:700;letter-spacing:-1px;white-space:nowrap;color:#111}
+.brand span{color:var(--red)}
+nav{display:flex;gap:25px;flex-wrap:wrap;align-items:center}
+nav a{font-family:'DM Mono',monospace;font-size:.7rem;color:#333;transition:.2s}
+nav a:hover,nav a:first-child{color:var(--red)}
+
+/* HERO */
+.hero{
+  min-height:620px;padding:120px 8%;display:flex;flex-direction:column;
+  justify-content:center;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 80% 50%,#54101b55,transparent 55%),linear-gradient(120deg,#080808,#13090b);
+  border-bottom:1px solid var(--line)
+}
+.hero:after{
+  content:"SW";position:absolute;right:5%;top:50%;transform:translateY(-50%);
+  font-size:clamp(15rem,35vw,35rem);font-weight:700;color:#ffffff08;pointer-events:none
+}
+.eyebrow{color:var(--red);font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-size:clamp(3.5rem,10vw,8rem);line-height:.88;letter-spacing:-7px;max-width:900px;z-index:1}
+.hero h1 span{color:var(--red);display:block}
+.hero p{max-width:470px;color:var(--muted);line-height:1.7;margin-top:30px;font-size:.95rem;z-index:1}
+.hero-links{display:flex;gap:14px;margin-top:35px;flex-wrap:wrap;z-index:1}
+.button{display:inline-block;padding:13px 21px;background:var(--red);color:white;font-family:'DM Mono',monospace;font-size:.72rem;border:1px solid var(--red);transition:.2s}
+.button:hover{background:transparent;color:var(--red)}
+.button.secondary{background:transparent;border-color:#514448;color:var(--white)}
+.button.secondary:hover{border-color:var(--red);color:var(--red)}
+
+section{padding:100px 8%;border-bottom:1px solid var(--line)}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:45px}
+.section-top h2{font-size:clamp(2.3rem,5vw,4rem);letter-spacing:-2px}
+.section-top p{color:var(--muted);font-family:'DM Mono',monospace;font-size:.7rem}
+
+/* ARTIST BUBBLES */
+.artist-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:230px;
+  gap:12px;
+  align-items:center;
+  justify-items:center;
+  max-width:950px;
+  margin:0 auto;
+}
+.artist-card{
+  width:135px;
+  height:135px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#70202d,#241015 65%,#0d0d0d);
+  border:1px solid #57202a;
+  box-shadow:0 0 25px #c51d3210,inset 0 0 25px #0008;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12px;
+  position:relative;
+  transition:
+    width 1s cubic-bezier(.2,.8,.2,1),
+    height 1s cubic-bezier(.2,.8,.2,1),
+    border-radius 1s cubic-bezier(.2,.8,.2,1),
+    background 1s ease,
+    box-shadow 1s ease,
+    border-color 1s ease,
+    padding 1s ease;
+  overflow:hidden;
+  z-index:1;
+}
+.artist-card:hover{
+  border-color:var(--red);
+  box-shadow:0 0 35px #c51d3240,inset 0 0 25px #0008;
+}
+
+/* Bubble sizes */
+.artist-card:nth-child(2),
+.artist-card:nth-child(4),
+.artist-card:nth-child(6),
+.artist-card:nth-child(8){
+  width:170px;
+  height:170px;
+}
+.artist-card:nth-child(5){
+  width:220px;
+  height:220px;
+  background:radial-gradient(circle at 35% 30%,#a12a3c,#4a101c 65%,#13080b);
+  border:2px solid var(--red);
+  box-shadow:0 0 45px #c51d3240,inset 0 0 35px #0009;
+}
+
+/* BUBBLE GROWS AS IT APPROACHES THE VIEWPORT CENTRE */
+.artist-card.near-centre{
+  width:190px;
+  height:190px;
+  box-shadow:0 0 45px #c51d3240,inset 0 0 30px #0008;
+  border-color:var(--red);
+}
+.artist-card.near-centre:nth-child(5){
+  width:240px;
+  height:240px;
+}
+
+/* EXPANDED PROFILE */
+.artist-card.expanded{
+  grid-column:1/-1;
+  justify-self:stretch;
+  width:100%;
+  height:270px;
+  min-height:270px;
+  border-radius:18px;
+  padding:30px;
+  background:linear-gradient(120deg,#211014,#100b0d 70%);
+  border:1px solid var(--red);
+  box-shadow:0 0 45px #c51d3225;
+  z-index:3;
+  cursor:default;
+  text-align:left;
+}
+.artist-card.expanded:nth-child(5){
+  width:100%;
+  height:270px;
+}
+.artist-card.expanded .artist-bubble-content{
+  display:none;
+}
+.artist-card.expanded .expanded-profile{
+  display:grid;
+}
+.expanded-profile{
+  display:none;
+  width:100%;
+  grid-template-columns:1fr 2fr;
+  gap:30px;
+  align-items:start;
+  text-align:left;
+}
+.expanded-heading{
+  border-right:1px solid #57202a;
+  padding-right:25px;
+  min-width:0;
+}
+.expanded-heading .eyebrow{
+  margin-bottom:12px;
+  font-size:.6rem;
+}
+.expanded-heading h3{
+  font-size:clamp(1.5rem,4vw,2.5rem);
+  line-height:1.05;
+  overflow-wrap:anywhere;
+  margin-bottom:10px;
+}
+.expanded-heading p{
+  color:#e6a2aa;
+  font-family:'DM Mono',monospace;
+  font-size:.65rem;
+  text-transform:uppercase;
+}
+.expanded-details{min-width:0}
+.expanded-bio{
+  color:var(--muted);
+  font-size:.9rem;
+  line-height:1.7;
+  margin-bottom:18px;
+}
+.expanded-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:20px;
+}
+.expanded-links a{
+  border:1px solid #57202a;
+  padding:9px 12px;
+  color:var(--white);
+  font-family:'DM Mono',monospace;
+  font-size:.62rem;
+  transition:.2s;
+}
+.expanded-links a:hover{border-color:var(--red);color:var(--red)}
+.expanded-track{
+  border-top:1px solid var(--line);
+  padding-top:14px;
+}
+.expanded-track strong{
+  display:block;
+  font-size:.85rem;
+  margin-bottom:10px;
+  overflow-wrap:anywhere;
+}
+.expanded-track iframe{
+  width:100%;
+  max-width:500px;
+  height:120px;
+  border:0;
+  display:block;
+  background:#080808;
+}
+.expanded-track a{
+  display:inline-block;
+  color:var(--red);
+  font-family:'DM Mono',monospace;
+  font-size:.65rem;
+  margin-top:10px;
+}
+.expanded-track a:hover{text-decoration:underline}
+.expanded-no-track{color:var(--muted);font-size:.8rem}
+
+/* BUBBLE TEXT */
+.artist-bubble-content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:100%;
+}
+.artist-bubble-content h3{
+  font-size:1rem;
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+.artist-card:nth-child(5) .artist-bubble-content h3{font-size:1.25rem}
+.artist-bubble-content p{
+  color:#e6a2aa;
+  font-family:'DM Mono',monospace;
+  font-size:.55rem;
+  text-transform:uppercase;
+  line-height:1.4;
+}
+.artist-bubble-content .view{
+  color:#ffffffaa;
+  font-family:'DM Mono',monospace;
+  font-size:.52rem;
+  margin-top:5px;
+  letter-spacing:1px;
+}
+
+/* SONGS */
+.song-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.song-card{background:var(--panel);border:1px solid var(--line);padding:22px;transition:.2s;min-width:0}
+.song-card:hover{border-color:var(--red)}
+.song-number{font-family:'DM Mono',monospace;color:var(--red);font-size:.7rem}
+.song-card h3{font-size:1.2rem;margin:14px 0 5px;overflow-wrap:anywhere}
+.song-card .artist-name{color:var(--muted);font-size:.8rem;margin-bottom:12px}
+.song-card iframe{display:block;width:100%;height:166px;border:0;margin-top:10px;background:#080808}
+.listen-link{display:inline-block;color:var(--red);font-family:'DM Mono',monospace;font-size:.7rem;margin-top:14px}
+.listen-link:hover{text-decoration:underline}
+
+/* ABOUT + FOOTER */
+.about-content{max-width:700px;color:var(--muted);line-height:1.8}
+.about-content strong{color:var(--white)}
+footer{padding:45px 8%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{font-family:'DM Mono',monospace;color:var(--muted);font-size:.65rem;line-height:1.8}
+footer a{color:var(--red)}
+
+@media(max-width:900px){
+  header{flex-direction:column;padding:15px 5%;background-size:auto 105px}
+  nav{justify-content:center;gap:15px}
+  .artist-grid{grid-auto-rows:200px}
+  .artist-card:nth-child(2),
+  .artist-card:nth-child(4),
+  .artist-card:nth-child(6),
+  .artist-card:nth-child(8){width:145px;height:145px}
+  .artist-card:nth-child(5){width:190px;height:190px}
+}
+@media(max-width:600px){
+  .song-grid{grid-template-columns:1fr}
+  section{padding:70px 6%}
+  .hero{padding:100px 6%;min-height:520px}
+  .hero h1{letter-spacing:-3px}
+  .section-top{align-items:start;flex-direction:column}
+  header{min-height:145px;background-size:auto 95px}
+  .artist-grid{grid-auto-rows:145px;gap:5px}
+  .artist-card{width:85px;height:85px;padding:7px}
+  .artist-card:nth-child(2),
+  .artist-card:nth-child(4),
+  .artist-card:nth-child(6),
+  .artist-card:nth-child(8){width:105px;height:105px}
+  .artist-card:nth-child(5){width:130px;height:130px}
+  .artist-card.near-centre{width:120px;height:120px}
+  .artist-card.near-centre:nth-child(5){width:145px;height:145px}
+  .artist-bubble-content{gap:4px}
+  .artist-bubble-content h3{font-size:.7rem}
+  .artist-card:nth-child(5) .artist-bubble-content h3{font-size:.85rem}
+  .artist-bubble-content p{font-size:.42rem}
+  .artist-bubble-content .view{font-size:.4rem}
+  .artist-card.expanded,
+  .artist-card.expanded:nth-child(5){
+    padding:22px;
+    height:auto;
+    min-height:270px;
+  }
+  .expanded-profile{grid-template-columns:1fr;gap:18px}
+  .expanded-heading{
+    border-right:0;
+    border-bottom:1px solid #57202a;
+    padding:0 0 15px;
+  }
+  .expanded-track iframe{height:110px}
+}
+@media(prefers-reduced-motion:reduce){
+  .artist-card{transition-duration:.01ms}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="#">SLEEP<span>WALKERZ</span></a>
+  <nav>
+    <a href="https://sleepwalkerz-sound-collective.lovable.app/" target="_blank" rel="noopener noreferrer">ORIGINAL SITE ↗</a>
+    <a href="#artists">Artists</a>
+    <a href="#music">Songs</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="eyebrow">Independent music collective</div>
+    <h1>SLEEP<span>WALKERZ.</span></h1>
+    <p>A collective of artists, producers, and musicians. Different sounds, different people, one shared space.</p>
+    <div class="hero-links">
+      <a class="button" href="#artists">MEET THE ARTISTS</a>
+      <a class="button secondary" href="#music">EXPLORE SONGS</a>
+    </div>
+  </div>
+
+  <section id="artists">
+    <div class="section-top">
+      <div>
+        <div class="eyebrow">The collective</div>
+        <h2>THE ARTISTS.</h2>
+      </div>
+      <p>9 MEMBERS · ONE COLLECTIVE</p>
+    </div>
+    <div class="artist-grid" id="artistGrid"></div>
+  </section>
+
+  <section id="music">
+    <div class="section-top">
+      <div>
+        <div class="eyebrow">From the members</div>
+        <h2>THE SONGS.</h2>
+      </div>
+      <p>7 TRACKS · BANDLAB</p>
+    </div>
+    <div class="song-grid" id="songGrid"></div>
+  </section>
+
+  <section id="about">
+    <div class="eyebrow">Who we are</div>
+    <h2 style="font-size:clamp(2.5rem,6vw,5rem);margin-bottom:25px">NOT JUST<br>A SOUND.</h2>
+    <div class="about-content">
+      <p><strong>Sleepwalkerz</strong> is an independent music collective bringing together artists with different styles, sounds, and creative approaches.</p>
+      <br>
+      <p>This website is a fanmade project created to showcase the members and their music. It is not an official Sleepwalkerz website.</p>
+      <br>
+      <a class="button secondary" href="https://sleepwalkerz-sound-collective.lovable.app/" target="_blank" rel="noopener noreferrer">VISIT THE ORIGINAL WEBSITE ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#">SLEEP<span>WALKERZ</span></a>
+  <p>FANMADE PROJECT · NOT OFFICIAL<br>ALL MUSIC AND ART BELONG TO THEIR RESPECTIVE CREATORS.</p>
+</footer>
+
+<script>
+const artists = [
+  {
+    name:"Nxturne",
+    role:"Founder",
+    bio:"Founder of Sleepwalkerz and a recording artist.",
+    bandlab:"nxturne",
+    photo:""
+  },
+  {
+    name:"Ghostbound",
+    role:"Co-owner",
+    bio:"Co-owner and music artist in the Sleepwalkerz collective.",
+    bandlab:"ghostbound",
+    photo:""
+  },
+  {
+    name:"Dimensional",
+    role:"Artist",
+    bio:"Member of the Sleepwalkerz collective.",
+    bandlab:"Dimensional",
+    photo:""
+  },
+  {
+    name:"Suıcıdekıd",
+    role:"Social media & beat producer",
+    bio:"Works with social media and beat production for Sleepwalkerz.",
+    bandlab:"Suıcıdekıd",
+    photo:""
+  },
+  {
+    name:"We're Just Friends Arent We?",
+    role:"Artist",
+    bio:"Member of the Sleepwalkerz collective.",
+    bandlab:"We're Just Friends Arent We?",
+    photo:""
+  },
+  {
+    name:"Cardboard!",
+    role:"Artist",
+    bio:"Artist and member of Sleepwalkerz.",
+    bandlab:"Cardboard!",
+    photo:""
+  },
+  {
+    name:"1dday",
+    role:"Artist",
+    bio:"Artist and member of Sleepwalkerz.",
+    bandlab:"1dday",
+    photo:""
+  },
+  {
+    name:"Sythoned",
+    role:"Artist",
+    bio:"Artist and member of Sleepwalkerz.",
+    bandlab:"Sythoned",
+    photo:""
+  },
+  {
+    name:"Wutsurname2008",
+    role:"Artist",
+    bio:"Artist and member of Sleepwalkerz.",
+    bandlab:"Wutsurname2008",
+    photo:""
+  }
+];
+
+const songs = [
+  {
+    artist:"Nxturne",
+    title:"i tried to put my feelings into a song",
+    url:"https://www.bandlab.com/track/86d191b7-ea2c-4346-af57-fcd2b5a40f7e?revId=01e2fd53-4867-46a8-803b-b286804911c4",
+    id:"86d191b7-ea2c-4346-af57-fcd2b5a40f7e"
+  },
+  {
+    artist:"Ghostbound",
+    title:"shes a lil drunk",
+    url:"https://www.bandlab.com/track/5f09e67d-124a-4ca4-9f51-f07442c55580?revId=471f8a06-e196-4020-b74c-548fcc747903",
+    id:"5f09e67d-124a-4ca4-9f51-f07442c55580"
+  },
+  {
+    artist:"Suıcıdekıd",
+    title:"Psychotic",
+    url:"https://www.bandlab.com/track/eb33b9a8-a096-4a8d-a0db-62f562d89abe?revId=f5988738-a8cf-44ef-98ea-4d6087201a23",
+    id:"eb33b9a8-a096-4a8d-a0db-62f562d89abe"
+  },
+  {
+    artist:"Cardboard!",
+    title:"secrets",
+    url:"https://www.bandlab.com/track/fa4946e8-d186-431d-a625-d08dc8bc6894?revId=815810e5-a2b1-420d-98b3-176d78beb060",
+    id:"fa4946e8-d186-431d-a625-d08dc8bc6894"
+  },
+  {
+    artist:"1dday",
+    title:"dont think too much",
+    url:"https://www.bandlab.com/track/f024cbf5-e86b-4dda-8fee-739533a8281c?revId=943a73cd-47aa-4c52-9310-1e6046187ff5",
+    id:"f024cbf5-e86b-4dda-8fee-739533a8281c"
+  },
+  {
+    artist:"Sythoned",
+    title:"hope u miss me",
+    url:"https://www.bandlab.com/track/d7725a30-2783-4377-a060-5bf1442eb4e1?revId=fd91a68f-2729-42ec-875c-ffb14a6ea114",
+    id:"d7725a30-2783-4377-a060-5bf1442eb4e1"
+  },
+  {
+    artist:"Wutsurname2008",
+    title:"if you don't listen to sleepwalkerz, wtf r u doing?",
+    url:"https://www.bandlab.com/track/b9763fd6-4d2c-4a97-a3c2-b1a52eb9550b?revId=646c7fc8-351d-46ff-9b4a-89a500642e6b",
+    id:"b9763fd6-4d2c-4a97-a3c2-b1a52eb9550b"
+  }
+];
+
+let expandedIndex = null;
+let closeTimer = null;
+let animationFrame = null;
+let manuallyOpened = false;
+
+function bandlabEmbed(id){
+  return "https://www.bandlab.com/embed/?id="+id;
+}
+
+function bandlabSearch(name){
+  return "https://www.google.com/search?q="+encodeURIComponent("site:bandlab.com "+name+" BandLab");
+}
+
+function renderArtists(){
+  document.getElementById("artistGrid").innerHTML=artists.map((artist,index)=>`
+    <div class="artist-card" data-index="${index}"
+      role="button" tabindex="0" aria-expanded="false"
+      aria-label="Expand ${artist.name}'s profile">
+
+      <div class="artist-bubble-content">
+        <h3>${artist.name}</h3>
+        <p>${artist.role}</p>
+        <span class="view">VIEW PROFILE ↗</span>
+      </div>
+
+      <div class="expanded-profile">
+        <div class="expanded-heading">
+          <div class="eyebrow">Artist profile</div>
+          <h3>${artist.name}</h3>
+          <p>${artist.role}</p>
+        </div>
+
+        <div class="expanded-details">
+          <p class="expanded-bio">${artist.bio}</p>
+          <div class="expanded-links">
+            <a href="${bandlabSearch(artist.bandlab)}" target="_blank" rel="noopener noreferrer">FIND BANDLAB PROFILE ↗</a>
+          </div>
+          <div class="expanded-track" id="track-${index}"></div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  document.querySelectorAll(".artist-card").forEach(card=>{
+    card.addEventListener("click",event=>{
+      if(event.target.closest("a,iframe"))return;
+      const index=Number(card.dataset.index);
+
+      if(expandedIndex===index){
+        manuallyOpened=false;
+        scheduleCollapse();
+      }else{
+        manuallyOpened=true;
+        expandArtist(index);
+      }
+    });
+
+    card.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){
+        if(event.target.closest("a"))return;
+        event.preventDefault();
+        const index=Number(card.dataset.index);
+
+        if(expandedIndex===index){
+          manuallyOpened=false;
+          scheduleCollapse();
+        }else{
+          manuallyOpened=true;
+          expandArtist(index);
+        }
+      }
+    });
+  });
+}
+
+function renderSongs(){
+  document.getElementById("songGrid").innerHTML=songs.map((song,index)=>`
+    <article class="song-card">
+      <div class="song-number">TRACK ${String(index+1).padStart(2,"0")}</div>
+      <h3>${song.title}</h3>
+      <p class="artist-name">By ${song.artist}</p>
+      <iframe src="${bandlabEmbed(song.id)}" loading="lazy" allow="autoplay" title="${song.title} by ${song.artist}"></iframe>
+      <a class="listen-link" href="${song.url}" target="_blank" rel="noopener noreferrer">OPEN ON BANDLAB ↗</a>
+    </article>
+  `).join("");
+}
+
+function expandArtist(index){
+  clearTimeout(closeTimer);
+
+  if(expandedIndex!==null){
+    const previous=document.querySelector(`.artist-card[data-index="${expandedIndex}"]`);
+    if(previous){
+      previous.classList.remove("expanded");
+      previous.classList.remove("near-centre");
+      previous.setAttribute("aria-expanded","false");
+      const oldTrack=document.getElementById("track-"+expandedIndex);
+      if(oldTrack)oldTrack.innerHTML="";
+    }
+  }
+
+  expandedIndex=index;
+
+  const card=document.querySelector(`.artist-card[data-index="${index}"]`);
+  if(!card)return;
+
+  card.classList.add("expanded");
+  card.setAttribute("aria-expanded","true");
+
+  const artist=artists[index];
+  const artistSongs=songs.filter(song=>
+    song.artist.toLowerCase()===artist.name.toLowerCase()
+  );
+
+  const trackArea=document.getElementById("track-"+index);
+
+  if(artistSongs.length){
+    trackArea.innerHTML=artistSongs.map(song=>`
+      <strong>${song.title}</strong>
+      <iframe src="${bandlabEmbed(song.id)}"
+        loading="lazy" allow="autoplay"
+        title="${song.title} by ${song.artist}"></iframe>
+      <a href="${song.url}" target="_blank" rel="noopener noreferrer">
+        OPEN ON BANDLAB ↗
+      </a>
+    `).join("");
+  }else{
+    trackArea.innerHTML='<p class="expanded-no-track">No submitted music yet.</p>';
+  }
+}
+
+function collapseArtist(){
+  clearTimeout(closeTimer);
+
+  if(expandedIndex===null)return;
+
+  const card=document.querySelector(`.artist-card[data-index="${expandedIndex}"]`);
+
+  if(card){
+    card.classList.remove("expanded");
+    card.classList.remove("near-centre");
+    card.setAttribute("aria-expanded","false");
+
+    const trackArea=document.getElementById("track-"+expandedIndex);
+    if(trackArea)trackArea.innerHTML="";
+  }
+
+  expandedIndex=null;
+  manuallyOpened=false;
+}
+
+function scheduleCollapse(){
+  clearTimeout(closeTimer);
+  closeTimer=setTimeout(()=>{
+    collapseArtist();
+  },750);
+}
+
+/*
+  AUTOMATIC CENTRE DETECTION
+
+  The bubble closest to the vertical centre of the
+  visible screen becomes the active bubble.
+
+  It expands when it enters the centre zone.
+  It stays expanded until it moves sufficiently
+  far away from the centre.
+*/
+function updateBubblePositions(){
+  if(animationFrame)return;
+
+  animationFrame=requestAnimationFrame(()=>{
+    animationFrame=null;
+
+    const cards=[...document.querySelectorAll(".artist-card")];
+    if(!cards.length)return;
+
+    const viewportCentre=window.innerHeight/2;
+    let closestCard=null;
+    let closestDistance=Infinity;
+
+    cards.forEach(card=>{
+      if(card.classList.contains("expanded"))return;
+
+      const rect=card.getBoundingClientRect();
+      const cardCentre=rect.top+rect.height/2;
+      const distance=Math.abs(cardCentre-viewportCentre);
+
+      if(distance<closestDistance){
+        closestDistance=distance;
+        closestCard=card;
+      }
+    });
+
+    cards.forEach(card=>{
+      if(card===closestCard && closestDistance<260){
+        card.classList.add("near-centre");
+      }else{
+        card.classList.remove("near-centre");
+      }
+    });
+
+    if(manuallyOpened)return;
+
+    if(expandedIndex!==null){
+      const expandedCard=document.querySelector(
+        `.artist-card[data-index="${expandedIndex}"]`
+      );
+
+      if(expandedCard){
+        const rect=expandedCard.getBoundingClientRect();
+        const distance=Math.abs(
+          rect.top+rect.height/2-viewportCentre
+        );
+
+        if(distance>360){
+          scheduleCollapse();
+        }else{
+          clearTimeout(closeTimer);
+        }
+      }
+      return;
+    }
+
+    if(closestCard && closestDistance<115){
+      const index=Number(closestCard.dataset.index);
+      expandArtist(index);
+    }
+  });
+}
+
+/* CLOSE WHEN CLICKING OUTSIDE THE ARTIST GRID */
+document.addEventListener("click",event=>{
+  if(expandedIndex===null)return;
+
+  if(!event.target.closest(".artist-card")){
+    manuallyOpened=false;
+    scheduleCollapse();
+  }
+});
+
+/* SCROLL-BASED CENTRE DETECTION */
+window.addEventListener("scroll",()=>{
+  updateBubblePositions();
+},{passive:true});
+
+/* RESIZE SUPPORT */
+window.addEventListener("resize",updateBubblePositions);
+
+/* ESCAPE TO CLOSE */
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    manuallyOpened=false;
+    scheduleCollapse();
+  }
+});
+
+renderArtists();
+renderSongs();
+
+window.addEventListener("load",()=>{
+  updateBubblePositions();
+});
+</script>
+
+</body>
+</html>
